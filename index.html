@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Build-Out Bid Comparison Tool for Business Owners (Free) – Cafe, Salon, Dental</title>
+<meta name="description" content="Free bid leveling tool for business owners. Compare 2–3 contractor quotes for your cafe, restaurant, salon or dental build-out line by line, find excluded and missing items, and get a fair apples-to-apples total plus questions to send each contractor.">
+<link rel="canonical" href="https://djwodnjs3-ux.github.io/buildout-bid-leveler/">
+<meta property="og:title" content="Why the Lowest Build-Out Bid Is Often Not the Cheapest">
+<meta property="og:description" content="Compare contractor quotes line by line, find what each one left out, and see the real total.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://djwodnjs3-ux.github.io/buildout-bid-leveler/">
+<style>
+  :root{--ink:#1d2330;--muted:#5b6475;--line:#e3e6ec;--bg:#f7f8fa;--accent:#2f5bd4;--good:#1f8a5b;--warn:#b26a00;--bad:#b3261e}
+  *{box-sizing:border-box}
+  body{margin:0;font:16px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--ink);background:#fff}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 16px}
+  header{padding:30px 0 6px}
+  h1{font-size:29px;line-height:1.25;margin:0 0 8px}
+  h2{font-size:21px;margin:32px 0 10px}
+  .lead{color:var(--muted);font-size:17px;margin:0}
+  .steps{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 0;padding:0;list-style:none;font-size:14px;color:var(--muted)}
+  .steps li{background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:4px 12px}
+  .setup{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:18px}
+  .setup label{display:block;font-size:13px;font-weight:600;margin-bottom:4px}
+  input,select{font:inherit;font-size:15px;border:1px solid #cfd4dd;border-radius:7px;padding:7px 8px;background:#fff;width:100%}
+  input:focus,select:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px rgba(47,91,212,.15)}
+  .tablewrap{overflow-x:auto;border:1px solid var(--line);border-radius:12px;margin-top:14px}
+  table{border-collapse:collapse;width:100%;min-width:860px;font-size:14px}
+  th,td{padding:7px 8px;border-bottom:1px solid var(--line);vertical-align:middle;text-align:left}
+  thead th{background:var(--bg);position:sticky;top:0;font-size:13px}
+  td.item{min-width:210px}
+  .tag{display:inline-block;font-size:11px;font-weight:700;color:var(--warn);background:#fff4e0;border-radius:4px;padding:1px 6px;margin-left:4px;white-space:nowrap}
+  .cell{display:flex;gap:4px;min-width:200px}
+  .cell select{width:112px;flex:none;padding:6px 4px}
+  .cell input{width:auto;flex:1;min-width:70px;text-align:right}
+  tr.sum td{font-weight:700;background:var(--bg)}
+  .del{border:0;background:none;color:var(--muted);cursor:pointer;font-size:16px;padding:0 4px}
+  .btnrow{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px}
+  button.act{font:inherit;font-size:14px;font-weight:600;border:1px solid var(--accent);color:var(--accent);background:#fff;border-radius:8px;padding:8px 14px;cursor:pointer}
+  button.act.primary{background:var(--accent);color:#fff}
+  .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+  .card{border:1px solid var(--line);border-radius:12px;padding:14px;background:#fff}
+  .card.best{border:2px solid var(--good)}
+  .card h3{margin:0 0 6px;font-size:17px}
+  .card .row{display:flex;justify-content:space-between;font-size:14px;padding:3px 0}
+  .card .total{font-size:24px;font-weight:800;margin-top:6px}
+  .card.best .total{color:var(--good)}
+  .note{font-size:13px;color:var(--muted)}
+  .flag{color:var(--bad);font-weight:600}
+  textarea{width:100%;min-height:220px;font:13px/1.5 ui-monospace,Consolas,monospace;border:1px solid #cfd4dd;border-radius:8px;padding:10px;background:var(--bg)}
+  .cta{border:2px solid var(--accent);border-radius:12px;padding:20px;margin-top:32px;background:#f3f6fe}
+  .cta h2{margin-top:0}
+  .ctabtns{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
+  .btn{display:block;text-align:center;text-decoration:none;font-weight:700;padding:14px 10px;border-radius:10px}
+  .btn.paid{background:var(--accent);color:#fff}
+  .btn.free{background:#fff;color:var(--accent);border:2px solid var(--accent)}
+  .btn small{display:block;font-weight:400;font-size:13px;opacity:.9}
+  .faq details{border-bottom:1px solid var(--line);padding:11px 0}
+  .faq summary{cursor:pointer;font-weight:600}
+  footer{color:var(--muted);font-size:13px;padding:26px 0 40px;border-top:1px solid var(--line);margin-top:36px}
+  @media (max-width:780px){
+    h1{font-size:23px}
+    .setup{grid-template-columns:1fr 1fr}
+    .cards,.ctabtns{grid-template-columns:1fr}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <h1>Build-Out Bid Comparison Tool for Business Owners</h1>
+  <p class="lead">The lowest contractor quote is often low because something is missing. Enter 2–3 quotes for your cafe, restaurant, salon or dental office line by line, and see what each one left out and what the real, comparable total is.</p>
+  <ul class="steps"><li>1. Pick your business type</li><li>2. Enter each quote by line</li><li>3. Mark included / excluded / allowance</li><li>4. Compare leveled totals and send the questions</li></ul>
+</header>
+
+<section class="setup" aria-label="Setup">
+  <div>
+    <label for="btype">Business type</label>
+    <select id="btype">
+      <option value="cafe">Cafe / Restaurant</option>
+      <option value="salon">Hair Salon / Barbershop</option>
+      <option value="dental">Dental Office</option>
+    </select>
+  </div>
+  <div><label for="n0">Contractor A</label><input id="n0" value="Contractor A"></div>
+  <div><label for="n1">Contractor B</label><input id="n1" value="Contractor B"></div>
+  <div><label for="n2">Contractor C <span class="note">(leave blank if only 2)</span></label><input id="n2" value="Contractor C"></div>
+</section>
+
+<div class="tablewrap">
+  <table id="grid" aria-label="Line items by contractor">
+    <thead><tr id="headRow"></tr></thead>
+    <tbody id="body"></tbody>
+  </table>
+</div>
+<div class="btnrow">
+  <button class="act" id="addRow" type="button">+ Add a line item</button>
+  <button class="act" id="resetType" type="button">Reset list for this business type</button>
+</div>
+<p class="note">Status guide: <b>Included</b> = priced in the quote. <b>Allowance</b> = a placeholder budget (final cost can be higher). <b>Excluded</b> = the quote says it is not included. <b>Not shown</b> = the quote does not mention it. For anything excluded or not shown, the tool adds a "plug": the average price of the contractors who did include it, or your own estimate if nobody priced it.</p>
+
+<h2>Leveled comparison</h2>
+<div class="cards" id="cards"></div>
+<p class="note" id="plugNote"></p>
+
+<h2>Questions to send each contractor</h2>
+<p class="note">Generated from the gaps above. Copy and paste into an email before you sign anything.</p>
+<textarea id="questions" readonly></textarea>
+<div class="btnrow"><button class="act primary" id="copyQ" type="button">Copy questions</button><span class="note" id="copyMsg"></span></div>
+
+<div class="cta">
+  <h2>Plan the whole build-out, not just the quotes</h2>
+  <p style="margin:0">The <strong>Restaurant &amp; Cafe Build-Out Budget Planner</strong> (Google Sheets) tracks your budget by trade, contingency, payments and timeline in one place. Or start with the free 20-point quote checklist.</p>
+  <div class="ctabtns">
+    <a class="btn paid" id="paidBtn" href="#" target="_blank" rel="noopener">Get the Build-Out Budget Planner<small>Launch discount with code LAUNCH</small></a>
+    <a class="btn free" id="freeBtn" href="#" target="_blank" rel="noopener">Free 20-point quote checklist<small>Check a quote before you sign</small></a>
+  </div>
+</div>
+
+<h2>FAQ</h2>
+<div class="faq">
+  <details><summary>What is bid leveling?</summary><p>Bid leveling means adjusting contractor quotes so they cover the same scope before you compare prices. If one quote leaves out permits or the fire sprinkler work, you add a realistic cost for that item so the totals are comparable.</p></details>
+  <details><summary>Why is the lowest bid often not the cheapest?</summary><p>Low quotes commonly leave out items such as permits, drawings, fire and life-safety work, low-voltage wiring, signage or cleanup, or they list key items as small allowances. Those costs come back later as change orders.</p></details>
+  <details><summary>Where does the plug amount come from?</summary><p>If at least one other contractor priced the item, the plug is the average of their prices. If nobody priced it, the plug is the estimate you type in the "Your estimate" column. It is a planning number, not a quote.</p></details>
+  <details><summary>Is my data saved?</summary><p>Everything stays in your browser. Your entries are saved only on this device so they are there when you come back.</p></details>
+</div>
+
+<footer>
+  This tool helps you organize and compare quotes for planning purposes only. It is not legal, engineering or code-compliance advice. Requirements for permits, health, fire and medical facilities vary by location; confirm scope and pricing in writing with your contractors and local authorities.
+</footer>
+</div>
+
+<script>
+  var PAID_URL = "https://wodnjs52.gumroad.com/l/restaurant-cafe-buildout-planner?code=LAUNCH";
+  var FREE_URL = "https://wodnjs52.gumroad.com/l/free-buildout-quote-check";
+  document.getElementById("paidBtn").href = PAID_URL;
+  document.getElementById("freeBtn").href = FREE_URL;
+
+  // [name, oftenMissed]
+  var COMMON = [
+    ["Demolition & haul-away", false],
+    ["Framing & drywall", false],
+    ["Doors, frames & hardware", false],
+    ["Flooring", false],
+    ["Ceilings", false],
+    ["Painting & wall finishes", false],
+    ["Electrical: power & lighting", false],
+    ["Plumbing", false],
+    ["HVAC", false],
+    ["Fire sprinkler modifications", true],
+    ["Fire alarm devices", true],
+    ["Low-voltage: data, security, audio", true],
+    ["Signage", true],
+    ["Permits & plan review fees", true],
+    ["Design / engineering drawings", true],
+    ["General conditions: supervision, dumpsters, final cleaning", true]
+  ];
+  var EXTRA = {
+    cafe: [
+      ["Kitchen hood & exhaust", true],
+      ["Grease trap / interceptor", true],
+      ["Gas piping & connections", true],
+      ["Floor sinks & floor drains", true],
+      ["Hand sinks & health-code wall finishes", true],
+      ["Walk-in cooler / refrigeration lines", false]
+    ],
+    salon: [
+      ["Shampoo bowl plumbing & drains", true],
+      ["Water heater upgrade", true],
+      ["Dedicated circuits for stations & dryers", true],
+      ["Ventilation for chemical services", true],
+      ["Styling stations & reception millwork", false]
+    ],
+    dental: [
+      ["Operatory plumbing: water, drain, suction", true],
+      ["Compressed air & vacuum equipment room", true],
+      ["X-ray / radiation shielding", true],
+      ["Dental cabinetry & millwork", true],
+      ["Sterilization room build-out", true],
+      ["Dedicated circuits for chairs & equipment", true],
+      ["Data cabling for imaging & practice software", true]
+    ]
+  };
+  var STATUSES = [["inc","Included"],["allow","Allowance"],["exc","Excluded"],["none","Not shown"]];
+  var KEY = "bidleveler_v1";
+  var state = null;
+
+  function freshRows(type){
+    var list = COMMON.concat(EXTRA[type]);
+    return list.map(function(x){ return {name:x[0], missed:x[1], est:"", b:[{s:"none",a:""},{s:"none",a:""},{s:"none",a:""}]}; });
+  }
+  function load(){
+    try { state = JSON.parse(localStorage.getItem(KEY) || "null"); } catch(e){ state = null; }
+    if (!state || !state.rows) state = {type:"cafe", names:["Contractor A","Contractor B","Contractor C"], rows:freshRows("cafe")};
+    document.getElementById("btype").value = state.type;
+    for (var i=0;i<3;i++) document.getElementById("n"+i).value = state.names[i];
+  }
+  function save(){ try { localStorage.setItem(KEY, JSON.stringify(state)); } catch(e){} }
+  function num(v){ var n = parseFloat(String(v).replace(/[^0-9.\-]/g,"")); return isNaN(n) ? 0 : n; }
+  function money(v){ return "$" + Math.round(v).toLocaleString("en-US"); }
+  function activeBidders(){ var a=[]; for (var i=0;i<3;i++) if (state.names[i].trim() !== "") a.push(i); return a; }
+  function esc(s){ return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;"}[c];}); }
+
+  function buildTable(){
+    var act = activeBidders();
+    var h = '<th>Line item</th>';
+    act.forEach(function(i){ h += '<th>' + esc(state.names[i]) + '<br><span class="note">status · amount ($)</span></th>'; });
+    h += '<th>Your estimate ($)<br><span class="note">used if nobody priced it</span></th><th></th>';
+    document.getElementById("headRow").innerHTML = h;
+
+    var body = "";
+    state.rows.forEach(function(r, ri){
+      body += '<tr><td class="item"><input data-r="'+ri+'" data-f="name" value="'+esc(r.name)+'" aria-label="Line item name">' + (r.missed ? '<span class="tag">often missed</span>' : '') + '</td>';
+      act.forEach(function(bi){
+        var c = r.b[bi];
+        var opts = STATUSES.map(function(s){ return '<option value="'+s[0]+'"'+(c.s===s[0]?' selected':'')+'>'+s[1]+'</option>'; }).join("");
+        var dis = (c.s==="exc"||c.s==="none") ? ' disabled placeholder="–"' : ' placeholder="0"';
+        body += '<td><div class="cell"><select data-r="'+ri+'" data-b="'+bi+'" data-f="s" aria-label="Status">'+opts+'</select><input inputmode="decimal" data-r="'+ri+'" data-b="'+bi+'" data-f="a" value="'+((c.s==="exc"||c.s==="none")?"":esc(c.a))+'"'+dis+' aria-label="Amount"></div></td>';
+      });
+      body += '<td><input inputmode="decimal" data-r="'+ri+'" data-f="est" value="'+esc(r.est)+'" placeholder="optional" aria-label="Your estimate"></td>';
+      body += '<td><button class="del" data-del="'+ri+'" title="Remove line" aria-label="Remove line">×</button></td></tr>';
+    });
+    body += '<tr class="sum"><td>Quoted total (as written)</td>';
+    act.forEach(function(bi){ body += '<td id="qt'+bi+'"></td>'; });
+    body += '<td></td><td></td></tr>';
+    document.getElementById("body").innerHTML = body;
+  }
+
+  function plugFor(r, bi, act){
+    var vals = [];
+    act.forEach(function(o){ if (o!==bi && r.b[o].s==="inc") vals.push(num(r.b[o].a)); });
+    vals = vals.filter(function(v){ return v>0; });
+    if (vals.length) return {v: vals.reduce(function(a,b){return a+b;},0)/vals.length, src:"avg"};
+    var e = num(r.est);
+    return {v:e, src: e>0 ? "est" : "zero"};
+  }
+
+  function compute(){
+    var act = activeBidders();
+    var res = {};
+    act.forEach(function(bi){ res[bi] = {quoted:0, plugs:0, allow:0, gaps:[], allows:[], unknown:0}; });
+    var untouched = [];
+    state.rows.forEach(function(r){
+      var touched = num(r.est) > 0 || act.some(function(bi){ return r.b[bi].s !== "none"; });
+      if (!touched){ if (r.missed) untouched.push(r.name); return; }
+      act.forEach(function(bi){
+        var c = r.b[bi], R = res[bi];
+        if (c.s==="inc"){ R.quoted += num(c.a); }
+        else if (c.s==="allow"){ R.quoted += num(c.a); R.allow += num(c.a); R.allows.push({name:r.name, a:num(c.a)}); }
+        else {
+          var p = plugFor(r, bi, act);
+          R.plugs += p.v;
+          if (p.src==="zero") R.unknown++;
+          R.gaps.push({name:r.name, type:c.s, plug:p.v, src:p.src});
+        }
+      });
+    });
+    return {act:act, res:res, untouched:untouched};
+  }
+
+  function render(){
+    var out = compute(), act = out.act, res = out.res, untouched = out.untouched;
+    act.forEach(function(bi){ var el = document.getElementById("qt"+bi); if (el) el.textContent = money(res[bi].quoted); });
+
+    var best = null;
+    act.forEach(function(bi){ var t = res[bi].quoted + res[bi].plugs; if (best===null || t < res[best].quoted + res[best].plugs) best = bi; });
+    var lowQuoted = null;
+    act.forEach(function(bi){ if (lowQuoted===null || res[bi].quoted < res[lowQuoted].quoted) lowQuoted = bi; });
+
+    var html = "";
+    act.forEach(function(bi){
+      var R = res[bi], lev = R.quoted + R.plugs;
+      html += '<div class="card'+(bi===best && act.length>1 ? ' best' : '')+'"><h3>'+esc(state.names[bi])+(bi===best && act.length>1 ? ' · lowest leveled' : '')+'</h3>';
+      html += '<div class="row"><span>Quoted total</span><b>'+money(R.quoted)+'</b></div>';
+      html += '<div class="row"><span>+ Plugs for '+R.gaps.length+' missing item'+(R.gaps.length===1?'':'s')+'</span><b>'+money(R.plugs)+'</b></div>';
+      html += '<div class="row"><span>Allowances inside quote</span><b>'+money(R.allow)+'</b></div>';
+      html += '<div class="total">'+money(lev)+'</div><div class="note">leveled total</div>';
+      if (R.unknown) html += '<div class="note flag">'+R.unknown+' missing item'+(R.unknown===1?' has':'s have')+' no price from anyone. Add your estimate or ask.</div>';
+      html += '</div>';
+    });
+    document.getElementById("cards").innerHTML = html;
+
+    var pn = "";
+    if (act.length>1 && lowQuoted!==null && best!==null && lowQuoted!==best){
+      pn = esc(state.names[lowQuoted]) + " has the lowest quoted price, but after adding plugs for missing items, " + esc(state.names[best]) + " is lower. Check the gaps before deciding.";
+    }
+    if (untouched.length){
+      pn += (pn ? "<br>" : "") + '<span class="flag">Not in any quote yet:</span> ' + untouched.map(esc).join(", ") + ". These are often missed. Confirm whether your project needs them; if it does, mark them or add your estimate.";
+    }
+    document.getElementById("plugNote").innerHTML = pn;
+
+    var q = [];
+    if (untouched.length){
+      q.push("Ask every contractor:\n" + untouched.map(function(n){ return "- Does your price include \"" + n + "\"? If it is needed for this space and not included, please price it."; }).join("\n"));
+    }
+    act.forEach(function(bi){
+      var R = res[bi], lines = [];
+      R.gaps.forEach(function(g){
+        if (g.type==="exc") lines.push("- Your quote excludes \"" + g.name + "\". Who is expected to do this work, and if you did it, what would it cost?");
+        else lines.push("- I could not find \"" + g.name + "\" in your quote. Is it included? If not, please price it.");
+      });
+      R.allows.forEach(function(a){
+        lines.push("- \"" + a.name + "\" is an allowance of " + money(a.a) + ". What exactly does it cover, and how are costs above the allowance billed?");
+      });
+      lines.push("- Which drawings and revision date is this quote based on?");
+      lines.push("- Does the price include permit fees, inspections and any landlord-required work?");
+      lines.push("- How are change orders priced (markup %), and what is the payment schedule?");
+      lines.push("- What is the start date, duration, and warranty period?");
+      q.push("To: " + state.names[bi] + "\n" + lines.join("\n"));
+    });
+    document.getElementById("questions").value = q.join("\n\n");
+    save();
+  }
+
+  function onInput(e){
+    var t = e.target;
+    if (t.id === "btype"){
+      var nt = t.value;
+      if (nt !== state.type){
+        if (confirm("Switch business type? This replaces the line-item list (your entries will be cleared).")){
+          state.type = nt; state.rows = freshRows(nt); buildTable();
+        } else { t.value = state.type; }
+      }
+      render(); return;
+    }
+    if (/^n[0-2]$/.test(t.id)){ state.names[+t.id[1]] = t.value; buildTable(); render(); return; }
+    var r = t.getAttribute("data-r"); if (r===null) return;
+    var row = state.rows[+r], f = t.getAttribute("data-f");
+    if (f==="name") row.name = t.value;
+    else if (f==="est") row.est = t.value;
+    else {
+      var b = +t.getAttribute("data-b");
+      if (f==="s"){ row.b[b].s = t.value; if (t.value==="exc"||t.value==="none") row.b[b].a = ""; buildTable(); }
+      else row.b[b].a = t.value;
+    }
+    render();
+  }
+
+  document.getElementById("btype").addEventListener("change", onInput);
+  for (var i=0;i<3;i++) document.getElementById("n"+i).addEventListener("change", onInput);
+  document.getElementById("body").addEventListener("input", function(e){ if (e.target.tagName==="INPUT") onInput(e); });
+  document.getElementById("body").addEventListener("change", function(e){ if (e.target.tagName==="SELECT") onInput(e); });
+  document.getElementById("body").addEventListener("click", function(e){
+    var d = e.target.getAttribute("data-del");
+    if (d!==null){ state.rows.splice(+d,1); buildTable(); render(); }
+  });
+  document.getElementById("addRow").addEventListener("click", function(){
+    state.rows.push({name:"New line item", missed:false, est:"", b:[{s:"none",a:""},{s:"none",a:""},{s:"none",a:""}]});
+    buildTable(); render();
+  });
+  document.getElementById("resetType").addEventListener("click", function(){
+    if (confirm("Reset the line-item list for this business type? Your entries will be cleared.")){ state.rows = freshRows(state.type); buildTable(); render(); }
+  });
+  document.getElementById("copyQ").addEventListener("click", function(){
+    var ta = document.getElementById("questions"), msg = document.getElementById("copyMsg");
+    function done(){ msg.textContent = "Copied."; setTimeout(function(){ msg.textContent = ""; }, 2000); }
+    if (navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(ta.value).then(done, function(){ ta.select(); document.execCommand("copy"); done(); }); }
+    else { ta.select(); document.execCommand("copy"); done(); }
+  });
+
+  load(); buildTable(); render();
+</script>
+</body>
+</html>
